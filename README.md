@@ -1,22 +1,28 @@
 # InkDraft
 
-Редактор рукописных страниц для Windows x64 и macOS. Поддерживает распознавание русского текста с фото, собственные шрифты, таблицы, формулы и экспорт в PNG.
+InkDraft turns typed text and photos of Russian text into handwritten pages on Windows x64 and macOS. You can use custom fonts, add tables and formulas, and export each page as a PNG.
 
-## Запуск
+## Getting started
 
-Скачайте проект через **Code → Download ZIP** и распакуйте архив целиком. При первом запуске понадобится интернет для установки Python 3.12 и зависимостей.
+Select **Code → Download ZIP** on GitHub and extract the entire archive. The first launch requires an internet connection to install Python 3.12 and the project dependencies.
 
-- Windows — откройте `Запустить на Windows.cmd`.
-- macOS — откройте `InkDraft.command`. Если архив потерял права на запуск, выполните в терминале из папки проекта `bash "InkDraft.command"`.
+- **Windows** — Double-click `Запустить на Windows.cmd` (Run on Windows).
+- **macOS** — Double-click `InkDraft.command`. If the file lost its executable permission during extraction, open Terminal in the project folder and run `bash "InkDraft.command"`.
 
-## Работа в редакторе
+## Using the editor
 
-Введите текст или вставьте снимок из буфера обмена. Выберите TTF или OTF либо добавьте почерк с фото. Для импорта нужны листы с пятью зелёными рамками на строку, по одному символу в каждой рамке.
+Type your text or paste an image from the clipboard. Choose a TTF or OTF font, or import your own handwriting from photos.
 
-1. Строчные русские буквы в алфавитном порядке с ё после е.
-2. Заглавные в том же порядке.
-3. Цифры и знаки в порядке `0123456789.,!?-:;()"`.
+To import handwriting, use sample sheets with five green boxes per row. Write the same character five times, once in each box. Use one row per character and follow this order.
 
-Примеры таблицы и формулы есть в [example.txt](example.txt). Для записи по сетке выберите «В клетку» или «Через одну». Каждая страница сохраняется отдельным PNG.
+1. **Sheet 1** — Lowercase Russian letters in alphabetical order, with **ё** immediately after **е**.
+2. **Sheet 2** — Uppercase Russian letters in the same order.
+3. **Sheet 3** — Digits and punctuation in this order `0123456789.,!?-:;()"`.
 
-Распознавание выполняется локально. Модель [PP-OCRv6 Small Cyrillic от Metrika Labs](https://huggingface.co/metrika-labs/PP-OCRv6_small_rec_cyrillic_onnx) распространяется по [Apache 2.0](handwriting.LICENSE). См. [уведомление авторов](handwriting.NOTICE).
+For sample table and formula syntax, see [example.txt](example.txt).
+
+To align your writing with the grid, choose **В клетку** (every row) or **Через одну** (every other row). InkDraft saves each page as a separate PNG file.
+
+## Text recognition
+
+InkDraft runs optical character recognition (OCR) locally using [PP-OCRv6 Small Cyrillic by Metrika Labs](https://huggingface.co/metrika-labs/PP-OCRv6_small_rec_cyrillic_onnx). The model is distributed under the [Apache License 2.0](handwriting.LICENSE). See the [attribution notice](handwriting.NOTICE).
