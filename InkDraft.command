@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-trap 'echo "Не удалось запустить Рукописю. Проверьте сообщение выше."; read -r -p "Нажмите Enter, чтобы закрыть окно." || true' ERR
+trap 'echo "Не удалось запустить InkDraft. Проверьте сообщение выше."; read -r -p "Нажмите Enter, чтобы закрыть окно." || true' ERR
 
 if ! .venv/bin/python -c 'import sys; assert sys.version_info[:2] == (3, 12)' 2>/dev/null; then
     echo "Подготавливаю Python 3.12…"

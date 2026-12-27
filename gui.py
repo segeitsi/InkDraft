@@ -48,7 +48,7 @@ class Editor(QPlainTextEdit):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Рукопися")
+        self.setWindowTitle("InkDraft")
         self.resize(1140, 760)
         self.settings = QSettings("Rukopisya", "Editor")
         self.job = None
@@ -67,7 +67,7 @@ class Window(QMainWindow):
         edit = QVBoxLayout(left)
         edit.setContentsMargins(24, 24, 24, 20)
         edit.setSpacing(10)
-        self.heading(edit, "Рукопися")
+        self.heading(edit, "InkDraft")
         edit.addWidget(QLabel("Текст"))
         self.editor = Editor()
         paste = QKeySequence(QKeySequence.StandardKey.Paste).toString(QKeySequence.SequenceFormat.NativeText)
@@ -363,7 +363,7 @@ class Window(QMainWindow):
 
     def failed(self, message):
         self.statusBar().showMessage("Не удалось выполнить операцию")
-        QMessageBox.warning(self, "Рукопися", message)
+        QMessageBox.warning(self, "InkDraft", message)
 
     def ocr(self, photo):
         def work():
@@ -460,7 +460,7 @@ class Window(QMainWindow):
             self.display_page()
 
     def save(self):
-        path, _ = QFileDialog.getSaveFileName(self, "Сохранить страницу", "Рукопися.png", "PNG (*.png)")
+        path, _ = QFileDialog.getSaveFileName(self, "Сохранить страницу", "InkDraft.png", "PNG (*.png)")
         if path and self.pages:
             try:
                 target = Path(path).with_suffix(".png")

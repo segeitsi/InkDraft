@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Рукопися — окно",
+            "name": "InkDraft — окно",
             "type": "debugpy",
             "request": "launch",
             "python": "${workspaceFolder}/.venv/bin/python",
@@ -17,7 +17,7 @@
             }
         },
         {
-            "name": "Рукопися — example.txt",
+            "name": "InkDraft — example.txt",
             "type": "debugpy",
             "request": "launch",
             "python": "${workspaceFolder}/.venv/bin/python",
