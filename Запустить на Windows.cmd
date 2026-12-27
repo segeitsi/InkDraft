@@ -9,10 +9,20 @@ for %%F in (gui.py main.py photo_fonts.py recognition.py handwriting.onnx) do if
 set "MPLBACKEND=Agg"
 set "PYTHONUTF8=1"
 set "VENV_PY=.venv\Scripts\python.exe"
-set "UV_PYTHON_INSTALL_DIR=%CD%\.runtime\python"
+set "UV_PYTHON_INSTALL_DIR=%LOCALAPPDATA%\InkDraft\python"
 set "UV_NO_PROGRESS=1"
-if exist "%VENV_PY%" goto packages
+if not exist ".venv" goto setup
+if not exist "%VENV_PY%" goto repair
+"%VENV_PY%" -I -c "import pip, sys, struct; assert sys.version_info[:2] == (3, 12) and struct.calcsize('P') == 8" >nul 2>&1
+if not errorlevel 1 goto packages
 
+:repair
+echo The previous Python environment is unavailable. Rebuilding...
+set "BACKUP=.venv-backup-%RANDOM%-%RANDOM%"
+ren ".venv" "%BACKUP%" || goto failed
+echo Previous environment saved as %BACKUP%
+
+:setup
 where py >nul 2>&1
 if errorlevel 1 goto managed
 py -3.12 -c "import struct; assert struct.calcsize('P') == 8" >nul 2>&1
@@ -27,8 +37,8 @@ if exist ".runtime\uv.exe" goto python
 curl.exe -fL --retry 3 "https://github.com/astral-sh/uv/releases/download/0.8.22/uv-x86_64-pc-windows-msvc.zip" -o ".runtime\uv.zip" || goto failed
 powershell.exe -NoProfile -NonInteractive -Command "Expand-Archive -LiteralPath '.runtime\uv.zip' -DestinationPath '.runtime' -Force" || goto failed
 :python
-".runtime\uv.exe" python install 3.12 || goto failed
 ".runtime\uv.exe" venv --python 3.12 --managed-python --seed .venv || goto failed
+"%VENV_PY%" -I -c "import pip" || goto failed
 
 :packages
 set "REQ=%CD%\requirements.txt"

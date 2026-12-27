@@ -6,3 +6,4 @@ test_result.png
 *.png
 filled_*.jpg
 .DS_Store
+.venv-backup-*/
